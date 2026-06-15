@@ -67,28 +67,32 @@
   <div class="container">
     <h1>Sistem Profil Pelajar</h1>
 
-    <label>Nama Pelajar</label>
-    <input type="text" id="nama" placeholder="Masukkan nama pelajar">
+    <form id="profilForm" onsubmit="return paparMaklumat(event)">
+      <label>Nama Pelajar</label>
+      <input type="text" id="nama" placeholder="Masukkan nama pelajar" required>
 
-    <label>Program</label>
-    <select id="program">
-      <option value="">-- Pilih Program --</option>
-      <option value="Multimedia">Multimedia</option>
-      <option value="Rangkaian">Rangkaian</option>
-      <option value="CADD">CADD</option>
-      <option value="Perisian">Perisian</option>
-    </select>
+      <label>Program</label>
+      <select id="program" required>
+        <option value="">-- Pilih Program --</option>
+        <option value="Multimedia">Multimedia</option>
+        <option value="Rangkaian">Rangkaian</option>
+        <option value="CADD">CADD</option>
+        <option value="Perisian">Perisian</option>
+      </select>
 
-    <label>E-mel</label>
-    <input type="email" id="email" placeholder="Masukkan e-mel">
+      <label>E-mel</label>
+      <input type="email" id="email" placeholder="Masukkan e-mel" required>
 
-    <button onclick="paparMaklumat()">Papar Maklumat</button>
+      <button type="submit">Papar Maklumat</button>
+    </form>
 
     <div id="paparan"></div>
   </div>
 
   <script>
-    function paparMaklumat() {
+    function paparMaklumat(event) {
+      event.preventDefault();
+
       const nama = document.getElementById("nama").value;
       const program = document.getElementById("program").value;
       const email = document.getElementById("email").value;
@@ -101,6 +105,8 @@
         <p><b>Program:</b> ${program}</p>
         <p><b>E-mel:</b> ${email}</p>
       `;
+
+      return false;
     }
   </script>
 
